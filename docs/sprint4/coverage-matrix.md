@@ -27,7 +27,7 @@
 | `ui.LoginTest` | `UI-01` (`TC-004`), `UI-02` (`TC-005`) | `F-20` | Касян С. | Пінчук А. — **reviewed** (16.11.2026) |
 | `ui.SearchHammerTest` | `UI-03` (`TC-010`) | `F-60` | Касян С. | Пінчук А. — **reviewed** (16.11.2026) |
 | `ui.AddToCartTest` | `UI-04` (`TC-012`) | `F-90, GUI-30, GUI-70` | Касян С. | Пінчук А. — **reviewed** (16.11.2026) |
-| `ui.AddToCart99Test` | `UI-05` (`TC-014` / `TC-012`) | `F-90, GUI-30` | Касян С. | Пінчук А. — **reviewed** (16.11.2026) |
+| `ui.AddToCart99Test` | `UI-05` (`TC-014`) | `F-100, GUI-70` | Касян С. | Пінчук А. — **очікує повторного review** |
 | `ui.ContactFormTest` | `UI-06` (`TC-018`) | `F-140, GUI-50, GUI-90` | Касян С. | Пінчук А. — **reviewed** (16.11.2026) |
 
 ## Статус
