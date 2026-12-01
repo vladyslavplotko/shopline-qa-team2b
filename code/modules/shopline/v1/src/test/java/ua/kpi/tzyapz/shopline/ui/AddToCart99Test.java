@@ -6,6 +6,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -24,6 +25,10 @@ public class AddToCart99Test {
     private WebDriver driver;
     private WebDriverWait wait;
 
+    private final By cartRowLocator = By.xpath(
+            "//tr[.//*[contains(normalize-space(.),'Bolt Cutters')]]"
+    );
+
     @BeforeEach
     void setUp() {
         ChromeOptions options = new ChromeOptions();
@@ -35,34 +40,36 @@ public class AddToCart99Test {
     }
 
     @Test
-    @DisplayName("TC-012 / F-90: quantity 99 is accepted at the upper boundary")
-    void add99ProductsToCart() {
+    @DisplayName("TC-014: Зміна кількості товару в кошику")
+    void changeProductQuantityInCart() {
         driver.get("https://practicesoftwaretesting.com");
 
-        // Відкриваємо перший товар.
-        WebElement firstProduct = wait.until(
+        WebElement product = wait.until(
                 ExpectedConditions.elementToBeClickable(
-                        By.cssSelector("a[data-test^='product-']")
+                        By.xpath("//a[starts-with(@data-test,'product-') and contains(.,'Bolt Cutters')]")
                 )
         );
+        product.click();
 
-        firstProduct.click();
-
-        // Отримуємо назву товару.
         WebElement productName = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(
                         By.cssSelector("[data-test='product-name']")
                 )
         );
 
-        String expectedProductName = productName.getText().trim();
+        assertEquals("Bolt Cutters", productName.getText().trim());
 
-        assertFalse(
-                expectedProductName.isEmpty(),
-                "Product name should not be empty"
+        WebElement productPrice = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.cssSelector("[data-test='unit-price']")
+                )
         );
 
-        // Встановлюємо кількість 99.
+        assertEquals(
+                "48.41",
+                productPrice.getText().replaceAll("[^0-9.]", "").trim()
+        );
+
         WebElement quantityField = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(
                         By.cssSelector("[data-test='quantity']")
@@ -70,37 +77,101 @@ public class AddToCart99Test {
         );
 
         quantityField.clear();
-        quantityField.sendKeys("99");
+        quantityField.sendKeys("1");
 
-        assertEquals(
-                "99",
-                quantityField.getAttribute("value"),
-                "Quantity field should contain 99"
-        );
-
-        // Додаємо товар до кошика.
         wait.until(
                 ExpectedConditions.elementToBeClickable(
                         By.cssSelector("[data-test='add-to-cart']")
                 )
         ).click();
 
-        // Перевіряємо кількість у кошику.
-        WebElement cartQuantity = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(
-                        By.cssSelector("[data-test='cart-quantity']")
+        // Очікуємо, поки кількість товарів у кошику оновиться до 1
+        wait.until(
+                ExpectedConditions.textToBe(
+                        By.cssSelector("[data-test='cart-quantity']"),
+                        "1"
                 )
         );
 
+        // Переходимо до кошика
+        wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.cssSelector("[data-test='nav-cart']")
+                )
+        ).click();
+
+        // Перевіряємо перехід на checkout
+        wait.until(
+                ExpectedConditions.urlContains("/checkout")
+        );
+
+        wait.until(
+                ExpectedConditions.visibilityOfElementLocated(cartRowLocator)
+        );
+
+        WebElement cartQuantity = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.cssSelector("[data-test='product-quantity']")
+                )
+        );
+
+        cartQuantity.clear();
+        cartQuantity.sendKeys("3");
+        cartQuantity.sendKeys(Keys.TAB);
+
+        wait.until(d -> {
+            WebElement row = d.findElement(cartRowLocator);
+
+            String quantity = row.findElement(
+                    By.cssSelector("[data-test='product-quantity']")
+            ).getAttribute("value");
+
+            String linePrice = row.findElement(
+                    By.cssSelector("[data-test='line-price']")
+            ).getText();
+
+            return "3".equals(quantity) && linePrice.contains("145.23");
+        });
+
         wait.until(d ->
-                d.findElement(By.cssSelector("[data-test='cart-quantity']"))
-                        .getText().trim().equals("99")
+                d.findElement(By.cssSelector("[data-test='cart-total']"))
+                        .getText().contains("145.23")
+        );
+
+        WebElement updatedRow = driver.findElement(cartRowLocator);
+
+        assertEquals(
+                "145.23",
+                updatedRow.findElement(
+                        By.cssSelector("[data-test='line-price']")
+                ).getText().replaceAll("[^0-9.]", "").trim()
         );
 
         assertEquals(
-                "99",
-                cartQuantity.getText().trim(),
-                "Cart should contain 99 units"
+                "145.23",
+                driver.findElement(
+                        By.cssSelector("[data-test='cart-total']")
+                ).getText().replaceAll("[^0-9.]", "").trim()
+        );
+
+        // Видаляємо товар
+        By deleteButtonLocator = By.xpath(
+                "//tr[.//*[contains(normalize-space(.),'Bolt Cutters')]]//a[contains(@class,'btn-danger')]"
+        );
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(deleteButtonLocator)
+        ).click();
+
+        WebElement emptyCartMessage = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(
+                        By.xpath("//*[contains(text(),'The cart is empty. Nothing to display.')]")
+                )
+        );
+
+        assertEquals(
+                "The cart is empty. Nothing to display.",
+                emptyCartMessage.getText().trim()
         );
     }
 
