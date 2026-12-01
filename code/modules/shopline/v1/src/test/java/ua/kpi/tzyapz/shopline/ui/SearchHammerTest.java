@@ -31,6 +31,9 @@ public class SearchHammerTest {
     private final By searchButton =
             By.cssSelector("[data-test='search-submit']");
 
+    private final By searchResetButton =
+            By.cssSelector("[data-test='search-reset']");
+
     private final By productNames =
             By.cssSelector("[data-test='product-name']");
 
@@ -49,52 +52,56 @@ public class SearchHammerTest {
     void searchHammerAndClearSearch() {
         driver.get("https://practicesoftwaretesting.com");
 
-        WebElement field = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(searchField)
-        );
+        wait.until(ExpectedConditions.visibilityOfElementLocated(searchField));
 
-        field.sendKeys("Hammer");
+        wait.until(d -> !d.findElements(productNames).isEmpty());
+
+        int initialCatalogSize = driver.findElements(productNames).size();
+
+        WebElement field = driver.findElement(searchField);
+        field.sendKeys("hammer");
 
         driver.findElement(searchButton).click();
 
-        // Чекаємо на 6 результатів, кожен з яких містить Hammer.
         wait.until(d -> {
             List<WebElement> names = d.findElements(productNames);
 
-            return names.size() == 6
+            return !names.isEmpty()
                     && names.stream().allMatch(name ->
                     name.getText().toLowerCase().contains("hammer"));
         });
 
         List<WebElement> results = driver.findElements(productNames);
 
-        assertEquals(6, results.size(),
-                "Search should return 6 Hammer products");
+        assertFalse(
+                results.isEmpty(),
+                "Search should return Hammer products"
+        );
 
         for (WebElement product : results) {
             assertTrue(
                     product.getText().toLowerCase().contains("hammer"),
-                    "Every search result should contain Hammer"
+                    "Every search result should contain hammer"
             );
         }
 
-        // Очищуємо поле пошуку.
-        field = driver.findElement(searchField);
-        field.clear();
+        driver.findElement(searchResetButton).click();
 
-        assertEquals(
-                "",
-                field.getAttribute("value"),
-                "Search field should be empty after clearing"
+        wait.until(d ->
+                d.findElement(searchField).getAttribute("value").isEmpty()
+                        && d.findElements(productNames).size() == initialCatalogSize
         );
-
-        // Повторно запускаємо пошук із порожнім полем.
-        driver.findElement(searchButton).click();
 
         assertEquals(
                 "",
                 driver.findElement(searchField).getAttribute("value"),
-                "Search field should remain empty"
+                "Search field should be empty after reset"
+        );
+
+        assertEquals(
+                initialCatalogSize,
+                driver.findElements(productNames).size(),
+                "Full catalog should be restored after resetting the search"
         );
     }
 

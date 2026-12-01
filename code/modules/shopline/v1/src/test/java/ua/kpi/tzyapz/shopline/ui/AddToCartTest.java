@@ -15,6 +15,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -80,6 +81,27 @@ public class AddToCartTest {
                 "1",
                 cartQuantity.getText().trim(),
                 "Cart should contain exactly one product"
+        );
+
+        // Переходимо до кошика.
+        driver.findElement(By.cssSelector("[data-test='nav-cart']")).click();
+
+        wait.until(ExpectedConditions.urlContains("/checkout"));
+
+        // Перевіряємо, що доданий товар відображається в кошику.
+        wait.until(d -> {
+            List<WebElement> rows = d.findElements(By.cssSelector("tr"));
+
+            return rows.stream().anyMatch(row ->
+                    row.getText().contains(expectedProductName));
+        });
+
+        List<WebElement> cartRows = driver.findElements(By.cssSelector("tr"));
+
+        assertTrue(
+                cartRows.stream().anyMatch(row ->
+                        row.getText().contains(expectedProductName)),
+                "Added product should be displayed in the cart"
         );
     }
 
