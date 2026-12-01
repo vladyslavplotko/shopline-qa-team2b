@@ -34,7 +34,7 @@ public class LoginTest {
     }
 
     @Test
-    @DisplayName("Успішний вхід покупця в обліковий запис")
+    @DisplayName("TC-004 / F-20: Успішний вхід зареєстрованого покупця")
     void successfulCustomerLogin() {
         driver.get("https://practicesoftwaretesting.com/auth/login");
 
@@ -53,7 +53,7 @@ public class LoginTest {
     }
 
     @Test
-    @DisplayName("Відображення помилки при вході з неправильним паролем")
+    @DisplayName("TC-005 / F-20: Відображення помилки при вході з неправильним паролем")
     void loginWithWrongPasswordShowsError() {
         driver.get("https://practicesoftwaretesting.com/auth/login");
 
