@@ -63,7 +63,17 @@ public class LoginTest {
         driver.findElement(By.id("password")).sendKeys("WrongPass!2026");
         driver.findElement(By.cssSelector("[data-test='login-submit']")).click();
 
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("email")));
+        By loginError = By.cssSelector("[data-test='login-error']");
+
+        String errorMessage = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(loginError)
+        ).getText();
+
+        assertEquals(
+                "Invalid email or password",
+                errorMessage,
+                "Incorrect credentials should display the expected error message"
+        );
 
         assertFalse(
                 driver.getCurrentUrl().contains("/account"),

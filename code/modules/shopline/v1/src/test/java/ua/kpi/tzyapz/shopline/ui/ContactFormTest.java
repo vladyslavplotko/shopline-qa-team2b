@@ -15,6 +15,8 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -35,34 +37,69 @@ public class ContactFormTest {
     }
 
     @Test
-    @DisplayName("TC-018 / F-140: Перевірка валідації порожньої контактної форми")
-    void emptyContactFormValidation() {
+    @DisplayName("TC-018 / F-140: порожня контактна форма не надсилається")
+    void emptyForm_showsValidationErrorsAndDoesNotSubmit() {
         driver.get("https://practicesoftwaretesting.com/contact");
 
-        wait.until(ExpectedConditions.presenceOfElementLocated(
+        wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.cssSelector("form")
         ));
 
-        WebElement form = driver.findElement(By.cssSelector("form"));
-
-        // Надсилаємо порожню форму.
-        form.findElement(By.cssSelector("button[type='submit'], input[type='submit']")).click();
-
-        // Перевіряємо, що браузер або сайт не прийняв порожню форму.
-        boolean invalidField = driver.findElements(
-                By.cssSelector("form :invalid")
-        ).size() > 0;
-
-        boolean validationMessage = driver.findElements(
-                By.cssSelector(
-                        "[class*='invalid'], [class*='error'], .alert-danger"
+        WebElement submitButton = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.cssSelector("[data-test='contact-submit']")
                 )
-        ).stream().anyMatch(WebElement::isDisplayed);
+        );
+
+        submitButton.click();
 
         assertTrue(
-                invalidField || validationMessage,
-                "Empty contact form should display validation"
+                driver.getCurrentUrl().contains("/contact"),
+                "Користувач має залишитися на сторінці contact"
         );
+
+        assertFalse(
+                driver.getPageSource().contains("Message sent successfully"),
+                "Порожня форма не повинна надсилатися успішно"
+        );
+
+        Map<String, String> validationMessages = new LinkedHashMap<>();
+        validationMessages.put("first_name", "First name is required");
+        validationMessages.put("last_name", "Last name is required");
+        validationMessages.put("email", "Email is required");
+        validationMessages.put("subject", "Subject is required");
+        validationMessages.put("message", "Message is required");
+
+        Map<String, String> errorSelectors = new LinkedHashMap<>();
+        errorSelectors.put("first_name", "[data-test='first-name-error']");
+        errorSelectors.put("last_name", "[data-test='last-name-error']");
+        errorSelectors.put("email", "[data-test='email-error']");
+        errorSelectors.put("subject", "[data-test='subject-error']");
+        errorSelectors.put("message", "[data-test='message-error']");
+
+        for (Map.Entry<String, String> entry : validationMessages.entrySet()) {
+            String fieldId = entry.getKey();
+            String expectedMessage = entry.getValue();
+            String errorSelector = errorSelectors.get(fieldId);
+
+            WebElement errorMessage = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(
+                            By.cssSelector(errorSelector)
+                    )
+            );
+
+            assertTrue(
+                    errorMessage.getText().contains(expectedMessage),
+                    "Неправильне повідомлення валідації для поля: " + fieldId
+            );
+
+            WebElement field = driver.findElement(By.id(fieldId));
+
+            assertTrue(
+                    field.getAttribute("class").contains("is-invalid"),
+                    "Поле має отримати клас is-invalid: " + fieldId
+            );
+        }
     }
 
     @AfterEach
