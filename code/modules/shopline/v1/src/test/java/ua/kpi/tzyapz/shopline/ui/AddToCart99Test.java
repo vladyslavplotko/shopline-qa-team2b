@@ -1,4 +1,3 @@
-
 package ua.kpi.tzyapz.shopline.ui;
 
 import org.junit.jupiter.api.AfterEach;
@@ -85,11 +84,25 @@ public class AddToCart99Test {
                 )
         ).click();
 
+        // Очікуємо, поки кількість товарів у кошику оновиться до 1
+        wait.until(
+                ExpectedConditions.textToBe(
+                        By.cssSelector("[data-test='cart-quantity']"),
+                        "1"
+                )
+        );
+
+        // Переходимо до кошика
         wait.until(
                 ExpectedConditions.elementToBeClickable(
                         By.cssSelector("[data-test='nav-cart']")
                 )
         ).click();
+
+        // Перевіряємо перехід на checkout
+        wait.until(
+                ExpectedConditions.urlContains("/checkout")
+        );
 
         wait.until(
                 ExpectedConditions.visibilityOfElementLocated(cartRowLocator)
@@ -140,6 +153,7 @@ public class AddToCart99Test {
                 ).getText().replaceAll("[^0-9.]", "").trim()
         );
 
+        // Видаляємо товар
         By deleteButtonLocator = By.xpath(
                 "//tr[.//*[contains(normalize-space(.),'Bolt Cutters')]]//a[contains(@class,'btn-danger')]"
         );
