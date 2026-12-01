@@ -1,95 +1,95 @@
 # Спринт 4 — Автоматизація тестування: JUnit 5 і Selenium WebDriver 4
 
-**Продукт:** П1 «ШопЛайн» (інтернет-магазин інструментів і садового обладнання)
-**Команда:** 2b (4 особи)
-**Версія модуля бізнес-логіки:** `v1` (`code/modules/shopline/v1`)
-**Демо-застосунок для UI-тестів:** `[https://practicesoftwaretesting.com](https://practicesoftwaretesting.com)`
+**Продукт:** П1 «ШопЛайн» (інтернет-магазин інструментів і садового обладнання)  
+**Команда:** 2b (4 особи)  
+**Версія модуля бізнес-логіки:** `v1` (`code/modules/shopline/v1`)  
+**Специфікація очікуваної поведінки:** `docs/sprint2/SRS-1.1.md`  
+**Демо-застосунок для UI-тестів:** `https://practicesoftwaretesting.com`
 
 ---
 
 ## 1. Розподіл ролей та авторів тестів у Спринті 4
 
 | Учасник | Роль у Спринті 4 | Написані тест-класи та артефакти | К-сть тест-методів |
-| :--- | :--- | :--- | :--- |
-| **Прохоренко М.П.** | Керівник тестування (КТ) | `DiscountCalculatorTest.java` (`BL-50`, `BL-60`), `BUG-014`, `BUG-015`, `BUG-017`, `surefire-summary.md`, `README.md`, перехресне рев'ю `PromoCodeValidatorTest` | 8 unit-методів |
-| **Плотко В.** | Тест-аналітик (ТА) | `CartTest.java` (част. 1: `BL-10`, `BL-20`), `BUG-016`, `coverage-matrix.md`, `ui-scenarios.md` | 7 unit-методів (`CartTest.java`, част. 1: BL-10, BL-20) |
-| **Касян С.** | Інженер з тестування (ІТ / SDET) | `CartTest.java` (част. 2: `BL-30`, `BL-40`), `BUG-010`, `BUG-011`, 6 класів WebDriver у пакеті `ui/` (6 кейсів С3), `selenium-ide/shopline.side` + експорт | 11 unit-методів + 6 UI-методів |
-| **Пінчук А.П.** | Скрам-майстер / Рецензент (СМ) | `PromoCodeValidatorTest.java` (`BL-70`, `BL-80`), `BUG-012`, `BUG-013`, Code Review тест-класів за чек-листом 5.3, `task-board.md`, `retro.md` | 9 unit-методів |
+| :--- | :--- | :--- | :---: |
+| **Прохоренко М.П.** | Керівник тестування (КТ) | `DiscountCalculatorTest.java` (`BL-50`, `BL-60`), `BUG-014`, `BUG-015`, `BUG-016`, `BUG-017`, `surefire-summary.md`, `README.md`, Досьє якості v4 | 8 unit-методів |
+| **Плотко В.** | Тест-аналітик (ТА) | `CartTest.java` (част. 1: `BL-10`, `BL-20`), `BUG-010`, `BUG-011`, `coverage-matrix.md`, `ui-scenarios.md` | 7 unit-методів |
+| **Касян С.** | Інженер з тестування (ІТ / SDET) | `CartTest.java` (част. 2: `BL-20`, `BL-30`, `BL-40`), 5 класів WebDriver у пакеті `ui/` (6 сценаріїв: `TC-004`, `TC-005`, `TC-010`, `TC-012`, `TC-014`, `TC-018`), `selenium-ide/shopline.side` + експорт у Java | 11 unit-методів + 6 UI-методів |
+| **Пінчук А.П.** | Скрам-майстер / Рецензент (СМ) | `PromoCodeValidatorTest.java` (`BL-70`, `BL-80`), `BUG-012`, `BUG-013`, Code Review тест-класів за чек-листом §5.3, `task-board.md`, `retro.md` | 9 unit-методів |
 
 ---
 
-## 2. Виконання нормативів команди (4 особи)
+## 2. Виконання нормативів команди (для 4 осіб за §6 методички)
 
-| Показник за методичкою (§6) | Норматив (4 особи) | Факт команди | Статус |
+| Показник | Норматив (4 особи) | Фактично виконано | Статус |
 | :--- | :---: | :---: | :---: |
-| Юніт-тестів JUnit 5 (кожен параметризований метод = 1) | ≥ 16 | **35** (без `ExampleTest`) | Виконано |
-| Юніт-тестів на кожного члена команди (за комітами) | ≥ 3 | **від 7 до 11** на особу | Виконано |
-| UI-сценаріїв Selenium WebDriver (`@Tag("ui")`) | ≥ 6 | **6** (6 різних тест-кейсів С3) | Виконано |
-| Сценаріїв у Selenium IDE (`.side` + експорт у Java) | 1–2 | **2** | Виконано |
-| Знайдених дефектів модуля v1 із 6 закладених | ≥ 4 | **6 закладених (`BUG-010`..`BUG-015`) + 2 розбіжності з SRS-1.1 (`BUG-016`, `BUG-017`)** | Виконано |
+| Юніт-тестів JUnit 5 (методів `@Test` / `@ParameterizedTest`) | ≥ 16 | **35 авторських методів** (37 разом із базовим `ExampleTest`; **60 запусків**, 46 Passed, 14 Failures) | Виконано |
+| Юніт-тестів на кожного учасника | ≥ 3 | **від 7 до 11 методів** на кожного (7 / 11 / 8 / 9) | Виконано |
+| UI-сценаріїв Selenium WebDriver (`@Tag("ui")`) | ≥ 6 | **6 тест-методів** за 6 окремими кейсами Спринту 3 (`TC-004`, `TC-005`, `TC-010`, `TC-012`, `TC-014`, `TC-018`) | Виконано |
+| Сценаріїв у Selenium IDE (`*.side` + експорт) | 1–2 | **2 сценарії** (`selenium-ide/shopline.side` + 2 експорти в `selenium-ide/export/`) | Виконано |
+| Виявлених дефектів модуля `v1` у трекері (`module`) | ≥ 4 | **8 дефектів** (`BUG-010` .. `BUG-017`: усі 6 закладених + 2 розбіжності з `SRS-1.1`) | Виконано |
 
 ---
 
-## 3. Інструкція зі збірки та запуску «з нуля»
+## 3. Інструкція зі збирання та запуску тестів «з нуля»
 
-### Вимоги до середовища
-* **JDK 17** (перевірка: `java -version`)
-* **Apache Maven 3.9+** (перевірка: `mvn -v`)
-* **Google Chrome** (Selenium Manager автоматично завантажує сумісний `chromedriver`)
+### Передумови
+- **JDK 17** (`java -version` показує `17.x`)
+- **Apache Maven 3.9+** (`mvn -v`)
+- **Google Chrome** (актуальна версія; драйвер завантажується автоматично через Selenium Manager)
 
-### Клонування та запуск
+### Команди запуску з кореня репозиторію
+
 ```bash
-git clone https://github.com/vladyslavplotko/shopline-qa-team2b.git
+# Клонування репозиторію
+git clone [https://github.com/vladyslavplotko/shopline-qa-team2b.git](https://github.com/vladyslavplotko/shopline-qa-team2b.git)
 cd shopline-qa-team2b
 
-# 1. Запуск швидкого набору юніт-тестів модуля v1 (без UI):
+# 1. Запуск усіх юніт-тестів JUnit 5 (UI-тести виключені за замовчуванням)
 mvn -f code/modules/shopline/v1/pom.xml clean test
 
-# 2. Запуск одного тест-класу:
-mvn -f code/modules/shopline/v1/pom.xml test -Dtest=PromoCodeValidatorTest
+# 2. Запуск окремого тест-класу модуля
+mvn -f code/modules/shopline/v1/pom.xml test -Dtest=DiscountCalculatorTest
 
-# 3. Запуск усіх тестів разом із WebDriver UI-тестами:
+# 3. Запуск усіх тестів включно з UI-тестами Selenium WebDriver (headless-режим)
 mvn -f code/modules/shopline/v1/pom.xml test -DexcludedGroups=none
 
-# 4. Запуск тільки WebDriver UI-тестів:
+# 4. Запуск лише UI-тестів Selenium WebDriver
 mvn -f code/modules/shopline/v1/pom.xml test -DexcludedGroups=none -Dgroups=ui
 ```
 
-Звіти виконання Maven Surefire генеруються у директорії:
-`code/modules/shopline/v1/target/surefire-reports/`
+---
+
+## 4. Перелік виявлених дефектів модуля бізнес-логіки `v1` (GitHub Issues, мітка `module`)
+
+| ID дефекту | Severity / Priority | Вимога SRS-1.1 | Тест-клас і метод, що фіксує дефект | Короткий опис розбіжності |
+| :--- | :---: | :--- | :--- | :--- |
+| **`BUG-010`** | Major / P2 | BL-20, BL-30 | `CartTest#addItem_sameSkuIncrementsExistingRow` | Повторне додавання товару з тим самим SKU перезаписує кількість замість її збільшення |
+| **`BUG-011`** | Major / P2 | BL-10, BL-40 | `CartTest#changeQty_rejects0And100` | Константа `MAX_QTY = 100` замість `99` дозволяє встановити недопустиму кількість 100 одиниць |
+| **`BUG-012`** | Major / P2 | BL-70 | `PromoCodeValidatorTest#validate_expirationDateBoundary` | Умова `!today.isBefore(expiresOn)` відхиляє дійсний промокод в останній день дії (`today == expiresOn`) |
+| **`BUG-013`** | Critical / P1 | BL-70, BL-80 | `PromoCodeValidatorTest#validate_usedOneTimeCodeIsRejected` | Відсутня перевірка прапорців `singleUse && used`: вже використаний одноразовий промокод приймається повторно |
+| **`BUG-014`** | Major / P2 | BL-50 | `DiscountCalculatorTest#volumeDiscountPercent_respectsAllThresholds` | На граничній сумі `5000.00` грн повертає знижку `5%` замість `10%` через строгу умову `>` замість `>=` |
+| **`BUG-015`** | Major / P2 | BL-50 | `DiscountCalculatorTest#volumeDiscount_roundsHalfUp` | Сума знижки округлюється за `RoundingMode.DOWN` (`116.66` грн) замість `HALF_UP` (`116.67` грн) |
+| **`BUG-016`** | Major / P2 | BL-10 | `CartTest#addItem_rejectsBlankName` | Метод `Cart.addItem` приймає порожній або `null` параметр `name` без `IllegalArgumentException` |
+| **`BUG-017`** | Major / P2 | BL-60 | `DiscountCalculatorTest#shippingFee_respects2000Threshold` | У `DiscountCalculator.shippingFee` задано поріг безкоштовної доставки `1500.00` грн замість `2000.00` грн за `SRS-1.1` |
 
 ---
 
-## 4. Знайдені дефекти модуля `shopline/v1` (GitHub Issues з міткою `module`)
+## 5. Висновок про стан модуля бізнес-логіки `v1`
 
-| Bug ID | Issue | Вимога | Тест-методи, що фіксують дефект | Severity | Priority | Короткий опис дефекту |
-| :---: | :---: | :---: | :--- | :---: | :---: | :--- |
-| `BUG-010` | #19 | BL-20, BL-30 | `CartTest#sameSku_addsQuantityToExistingLine`, `sameSku_addsDifferentQuantities`, `sameSku_acceptsQuantityUpTo99`, `addItem_rejectsSameSkuQuantityAbove99` | Major | P2 | Повторне додавання товару з тим самим `sku` перезаписує кількість замість її збільшення |
-| `BUG-011` | #20 | BL-10, BL-40 | `CartTest#changeQty_rejects0And100`, `addItem_rejectsQuantity0And100` | Major | P2 | Константа `MAX_QTY = 100` замість `99` дозволяє встановити недопустиму кількість `100` |
-| `BUG-012` | #22 | BL-70 | `PromoCodeValidatorTest#validate_expirationDateBoundary` | Major | P2 | Умова `!today.isBefore(expiresOn)` помилково відхиляє промокод в останній день дії (`today == expiresOn`) |
-| `BUG-013` | #23 | BL-70, BL-80 | `PromoCodeValidatorTest#validate_usedOneTimeCodeIsRejected`, `apply_usedOneTimeCodeIsRejected` | Critical | P1 | Поля `singleUse` та `used` ігноруються — вже використаний одноразовий промокод не відхиляється |
-| `BUG-014` | #24 | BL-50 | `DiscountCalculatorTest#volumeDiscountPercent_respectsAllThresholds` | Major | P2 | Строге порівняння `>` замість `>=` на порозі `5000.00` грн повертає знижку 5% замість 10% |
-| `BUG-015` | #25 | BL-50 | `DiscountCalculatorTest#volumeDiscount_roundsHalfUp` | Major | P2 | Сума знижки округлюється за `RoundingMode.DOWN` замість вимаганого `RoundingMode.HALF_UP` |
-| `BUG-016` | #26 | BL-10 | `CartTest#addItem_rejectsBlankName` | Minor | P3 | Метод `Cart.addItem` не перевіряє порожню або `null` назву товару (`name`), хоча BL-10 SRS-1.1 вимагає непорожні `sku` і `name` |
-| `BUG-017` | #27 | BL-60 | `DiscountCalculatorTest#shippingFee_respects2000Threshold`, `shippingFee_returns120BelowThreshold` | Major | P2 | Безкоштовна доставка у модулі v1 застосовується від порога `1500.00` грн замість `2000.00` грн за BL-60 SRS-1.1 |
+Модуль бізнес-логіки «ШопЛайн» версії `v1` покрито **35 авторськими юніт-тестами JUnit 5** (**60 параметризованих запусків**) за всіма вимогами розділу BL специфікації `docs/sprint2/SRS-1.1.md` (`BL-10`..`BL-80`). За результатами автоматизованого прогону виявлено та задокументовано у GitHub Issues **8 дефектів реалізації** (1 Critical, 7 Major), пов'язаних із порушенням граничних умов, правил округлення грошових сум, контролю повторного використання одноразових промокодів та валідації назви товару.
+
+Усі юніт-тести, що фіксують виявлені дефекти, залишено в наборі «червоними» згідно з розділом 4.9 методички для автоматичної верифікації виправлень у версії модуля `v2` у Спринті 5. Набір UI-тестів Selenium WebDriver покриває 6 окремих тест-кейсів Спринту 3 (`TC-004`, `TC-005`, `TC-010`, `TC-012`, `TC-014`, `TC-018`) і проходить стабільно (`Tests run: 6, Failures: 0, Errors: 0`).
 
 ---
 
-## 5. Висновок про стан модуля `shopline/v1`
+## 6. Навігація по артефактах Спринту 4
 
-За результатами автоматизованого модульного тестування (35 командних тест-методів JUnit 5, що покривають усі правила `BL-10`–`BL-80` специфікації `SRS-1.1`), версія **v1.0.0** модуля бізнес-логіки «ШопЛайн» **не готова до випуску в експлуатацію** і потребує доопрацювання у версії `v2`:
-1. Виявлено **1 Critical** дефект (`BUG-013`), який дозволяє необмежено застосовувати вже використані одноразові промокоди, що несе прямі фінансові збитки.
-2. Виявлено **6 Major** дефектів граничної логіки та розрахунків: втрата попередньої кількості товару при повторному додаванні артикула (`BUG-010`), зміщена верхня межа кількості в кошику до 100 одиниць (`BUG-011`), передчасне відхилення промокоду в останній день дії (`BUG-012`), втрата рівня знижки 10% рівно на межі 5000.00 грн (`BUG-014`), заниження знижки через округлення `DOWN` замість `HALF_UP` (`BUG-015`) та невідповідність порога безкоштовної доставки між кодом модуля (1500.00 грн) і виправленою специфікацією `SRS-1.1` (2000.00 грн, `BUG-017`).
-3. Виявлено **1 Minor** дефект валідації вхідних даних (`BUG-016` — відсутність перевірки порожньої назви товару `name`).
-
-Усі тести, що фіксують зазначені дефекти, збережено у наборі для проведення автоматизованого регресійного тестування на версії модуля `v2` у Спринті 5.
-
----
-
-## 6. Посилання на артефакти Спринту 4
-* [Матриця покриття бізнес-логіки (`coverage-matrix.md`)](./coverage-matrix.md)
-* [Специфікація UI-сценаріїв WebDriver (`ui-scenarios.md`)](./ui-scenarios.md)
-* [Протокол запуску Surefire (`surefire-summary.md`)](./surefire-summary.md)
-* [Таблиця розподілу задач (`task-board.md`)](./task-board.md)
-* [Протокол ретроспективи (`retro.md`)](./retro.md)
-* [Проєкт Selenium IDE та Java-експорт (`selenium-ide/`)](../../selenium-ide/)
+- **Матриця покриття BL та UI:** [`docs/sprint4/coverage-matrix.md`](./coverage-matrix.md)
+- **Специфікація UI-сценаріїв:** [`docs/sprint4/ui-scenarios.md`](./ui-scenarios.md)
+- **Протокол запуску Surefire:** [`docs/sprint4/surefire-summary.md`](./surefire-summary.md)
+- **Дошка задач:** [`docs/sprint4/task-board.md`](./task-board.md)
+- **Протокол ретроспективи:** [`docs/sprint4/retro.md`](./retro.md)
+- **Проєкт Selenium IDE та експорт:** [`selenium-ide/`](../../selenium-ide/)
+- **Вихідний код модуля та автотестів:** [`code/modules/shopline/v1/`](../../code/modules/shopline/v1/)
+- **Звіти про дефекти модуля (`BUG-010`..`BUG-017`):** [GitHub Issues (мітка `module`)](https://github.com/vladyslavplotko/shopline-qa-team2b/issues)
