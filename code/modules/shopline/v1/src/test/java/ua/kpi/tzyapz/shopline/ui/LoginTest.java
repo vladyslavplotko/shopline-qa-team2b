@@ -39,9 +39,9 @@ public class LoginTest {
         driver.get("https://practicesoftwaretesting.com/auth/login");
 
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("email")))
-                .sendKeys("customer@practicesoftwaretesting.com");
+                .sendKeys("webdriver.sprint5@example.com");
 
-        driver.findElement(By.id("password")).sendKeys("welcome01");
+        driver.findElement(By.id("password")).sendKeys("Sprint5-WebDriver!2026");
         driver.findElement(By.cssSelector("[data-test='login-submit']")).click();
 
         wait.until(ExpectedConditions.urlContains("/account"));
@@ -58,7 +58,7 @@ public class LoginTest {
         driver.get("https://practicesoftwaretesting.com/auth/login");
 
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("email")))
-                .sendKeys("customer@practicesoftwaretesting.com");
+                .sendKeys("webdriver.sprint5@example.com");
 
         driver.findElement(By.id("password")).sendKeys("WrongPass!2026");
         driver.findElement(By.cssSelector("[data-test='login-submit']")).click();
