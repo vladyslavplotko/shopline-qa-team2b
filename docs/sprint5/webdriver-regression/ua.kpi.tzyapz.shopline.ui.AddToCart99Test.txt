@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: ua.kpi.tzyapz.shopline.ui.AddToCart99Test
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.73 s -- in ua.kpi.tzyapz.shopline.ui.AddToCart99Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.299 s -- in ua.kpi.tzyapz.shopline.ui.AddToCart99Test

@@ -40,12 +40,12 @@ public class AddToCartTest {
     void addProductToCart() {
         driver.get("https://practicesoftwaretesting.com");
 
-        // Відкриваємо перший товар.
+        // Відкриваємо товар Bolt Cutters.
         WebElement firstProduct = wait.until(
                 ExpectedConditions.elementToBeClickable(
-                        By.cssSelector("a[data-test^='product-']")
-                )
-        );
+                        By.xpath("//a[starts-with(@data-test,'product-') and contains(.,'Bolt Cutters')]")
+        )
+);
 
         firstProduct.click();
 
