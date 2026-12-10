@@ -2,7 +2,7 @@
 
 **Продукт:** «ШопЛайн»
 **Спринт:** 5 — «Регресія і звіт про якість»
-**Дата:** 08.12.2026
+**Дата:** 10.12.2026
 **Автор:** Плотко В. (Інженер з тестування)
 **GitHub Issue:** [#38 — BUG-018](https://github.com/vladyslavplotko/shopline-qa-team2b/issues/38)
 
@@ -10,7 +10,7 @@
 
 **Severity:** Major
 **Priority:** P2
-**Пов'язана вимога:** BL-60 (SRS-1.1)
+**Пов'язана вимога:** BL-60
 **Компонент:** `code/modules/shopline/v1` та `code/modules/shopline/v2`
 **Метод:** `DiscountCalculator.shippingFee(BigDecimal subtotalAfterDiscount)`
 
@@ -23,30 +23,39 @@
 
 В обох версіях `FREE_SHIPPING_FROM = 1500`. Через зміну оператора результат для суми рівно 1500.00 грн відрізняється: v1 повертає 0.00 грн, v2 повертає 120.00 грн.
 
-Зміну зареєстровано окремо як регресійну відмінність v1/v2 за зауваженням КТ у review PR #34. Важливе застереження: Javadoc методу описує безкоштовну доставку від 1500 грн включно, але вимога **BL-60 у SRS-1.1 встановлює поріг 2000 грн**. Тому для суми 1500.00 грн очікуване значення за SRS-1.1 — 120.00 грн, тобто результат v2 на цій точці відповідає SRS, а Javadoc/константа `1500` не узгоджені зі специфікацією. Розбіжність не приховується і потребує остаточного узгодження КТ/команди.
+### Автоматизований тест
 
-### Перевірка та зв'язок із v1
+В обидві версії `DiscountCalculatorTest` додано однаковий JUnit 5 тестовий метод:
 
-**Додаткова гранична перевірка (поза основним набором Surefire):** викликати однаковий метод в обох версіях із `new BigDecimal("1500.00")`.
+`DiscountCalculatorTest#shippingFee_at1500BoundaryReturnsZero`
 
-```java
-DiscountCalculator calc = new DiscountCalculator();
-BigDecimal fee = calc.shippingFee(new BigDecimal("1500.00"));
+Посилання на реалізацію тесту:
+
+- [DiscountCalculatorTest — v1](https://github.com/vladyslavplotko/shopline-qa-team2b/blob/sprint5/regression-results/code/modules/shopline/v1/src/test/java/ua/kpi/tzyapz/shopline/DiscountCalculatorTest.java#L130-L136)
+- [DiscountCalculatorTest — v2](https://github.com/vladyslavplotko/shopline-qa-team2b/blob/sprint5/regression-results/code/modules/shopline/v2/src/test/java/ua/kpi/tzyapz/shopline/DiscountCalculatorTest.java#L130-L136)
+
+Команди ізольованого запуску:
+
+```powershell
+mvn -f code/modules/shopline/v1/pom.xml "-Dtest=DiscountCalculatorTest#shippingFee_at1500BoundaryReturnsZero" test
+mvn -f code/modules/shopline/v2/pom.xml "-Dtest=DiscountCalculatorTest#shippingFee_at1500BoundaryReturnsZero" test
 ```
 
-| Версія | Умова | Фактичний результат для 1500.00 грн |
-|---|---|---:|
-| v1 | `>= 1500` | 0.00 грн |
-| v2 | `> 1500` | 120.00 грн |
+Результати ізольованого запуску:
 
-Ця додаткова перевірка **не є окремим запуском із 58 тестових запусків Surefire**. Вона документує поведінкову відмінність на межі, яку КТ попросив винести в окремий BUG-018. Вона не змінює підсумкові числа Surefire: **v1 — 14 Failures, v2 — 5 Failures** (без `ExampleTest`).
+| Версія | Expected result | Actual result | Результат |
+|---|---:|---:|---|
+| v1 | 0.00 грн | 0.00 грн | Passed |
+| v2 | 0.00 грн | 120.00 грн | Failed |
+
+У v2 тест завершується помилкою `expected: <0.00> but was: <120.00>`. Таким чином, однаковий тест підтверджує різну поведінку двох версій на граничному значенні 1500.00 грн.
 
 ### Кроки відтворення
 
 1. Відкрити Maven-проєкт відповідної версії: `code/modules/shopline/v1` або `code/modules/shopline/v2`.
 2. Створити екземпляр `DiscountCalculator`.
 3. Викликати `shippingFee(new BigDecimal("1500.00"))`.
-4. Повторити ті самі дії для другої версії та порівняти результат.
+4. Повторити ті самі дії для другої версії та порівняти результати.
 
 ### Фактичний результат
 
@@ -55,23 +64,27 @@ BigDecimal fee = calc.shippingFee(new BigDecimal("1500.00"));
 
 Причина — зміна оператора `>=` на `>` при незмінному значенні `FREE_SHIPPING_FROM = 1500`.
 
-### Очікуваний результат і застереження щодо специфікації
+### Очікуваний результат
 
-Є дві різні задокументовані домовленості:
+Для суми рівно **1500.00 грн** метод `shippingFee` має повертати **0.00 грн** відповідно до контракту v1 та Javadoc методу, який визначає безкоштовну доставку для суми не меншої за 1500 грн, включно з граничним значенням.
 
-1. **За Javadoc методу (поріг 1500 грн включно):** для 1500.00 грн очікується безкоштовна доставка `0.00` грн; за цим контрактом поведінка v2 відрізняється від v1.
-2. **За BL-60 SRS-1.1 (поріг 2000 грн включно):** для 1500.00 грн очікується доставка `120.00` грн; за цією вимогою результат v2 правильний, але значення константи має бути 2000, а не 1500. Це ширше невиправлене порушення відстежується окремо в **BUG-017 / Issue #27**.
+### Повний прогін Surefire — 10.12.2026
 
-Отже, команда має узгодити Javadoc, константу та BL-60, залишивши в трекері обидві зафіксовані обставини. BUG-018 оформлено окремо за вказівкою КТ як регресійну відмінність v1/v2; він **не додається як ще один Failure до Surefire-метрик**.
+Після додавання граничного тесту виконано повний прогін JUnit-набору для обох версій.
 
-### Середовище
+| Версія | Tests run | Failures | Errors | Skipped |
+|---|---:|---:|---:|---:|
+| v1 | 61 | 14 | 0 | 0 |
+| v2 | 61 | 6 | 0 | 0 |
 
-- JDK 17
-- JUnit 5 / Maven
-- Модулі: `code/modules/shopline/v1` та `code/modules/shopline/v2`
-- Дата перевірки: 08.12.2026
+У загальну кількість входять 2 допоміжні тести `ExampleTest`; без них — 59 тестових запусків у кожній версії. Нова перевірка `shippingFee_at1500BoundaryReturnsZero` включена до повних Surefire-звітів: вона Passed у v1 та Failed у v2.
+
+Повні звіти збережені в репозиторії:
+
+- `docs/sprint5/surefire-v1/`
+- `docs/sprint5/surefire-v2/`
 
 ### Пов'язаний дефект
 
-- [BUG-017 / Issue #27](https://github.com/vladyslavplotko/shopline-qa-team2b/issues/27) — константа порогу безкоштовної доставки 1500 грн замість 2000 грн за BL-60.
-- [BUG-018 / Issue #38](https://github.com/vladyslavplotko/shopline-qa-team2b/issues/38) — зміна включності граничного значення 1500 грн (`>=` → `>`).
+- [BUG-017 / Issue #27](https://github.com/vladyslavplotko/shopline-qa-team2b/issues/27) — окреме зауваження щодо порогу безкоштовної доставки за бізнес-вимогою BL-60.
+- [BUG-018 / Issue #38](https://github.com/vladyslavplotko/shopline-qa-team2b/issues/38) — регресійна зміна граничної умови v1/v2 для суми 1500.00 грн.

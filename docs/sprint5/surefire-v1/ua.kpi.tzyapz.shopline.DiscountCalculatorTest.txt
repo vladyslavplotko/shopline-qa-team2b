@@ -1,7 +1,7 @@
 -------------------------------------------------------------------------------
 Test set: ua.kpi.tzyapz.shopline.DiscountCalculatorTest
 -------------------------------------------------------------------------------
-Tests run: 21, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.154 s <<< FAILURE! -- in ua.kpi.tzyapz.shopline.DiscountCalculatorTest
+Tests run: 22, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.155 s <<< FAILURE! -- in ua.kpi.tzyapz.shopline.DiscountCalculatorTest
 ua.kpi.tzyapz.shopline.DiscountCalculatorTest.volumeDiscountPercent_respectsAllThresholds(String, int)[5] -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Невірний відсоток знижки для суми 5000.00 грн ==> expected: <10> but was: <5>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
@@ -92,7 +92,7 @@ org.opentest4j.MultipleFailuresError:
 		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
 		... 6 more
 
-ua.kpi.tzyapz.shopline.DiscountCalculatorTest.shippingFee_respects2000Threshold(String, String)[1] -- Time elapsed: 0.004 s <<< FAILURE!
+ua.kpi.tzyapz.shopline.DiscountCalculatorTest.shippingFee_respects2000Threshold(String, String)[1] -- Time elapsed: 0.001 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <120.00> but was: <0.00>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)

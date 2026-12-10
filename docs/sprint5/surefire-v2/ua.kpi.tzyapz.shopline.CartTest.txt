@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: ua.kpi.tzyapz.shopline.CartTest
 -------------------------------------------------------------------------------
-Tests run: 18, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.134 s <<< FAILURE! -- in ua.kpi.tzyapz.shopline.CartTest
-ua.kpi.tzyapz.shopline.CartTest.addItem_rejectsBlankName -- Time elapsed: 0.016 s <<< FAILURE!
+Tests run: 18, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.117 s <<< FAILURE! -- in ua.kpi.tzyapz.shopline.CartTest
+ua.kpi.tzyapz.shopline.CartTest.addItem_rejectsBlankName -- Time elapsed: 0.015 s <<< FAILURE!
 org.opentest4j.MultipleFailuresError: 
 Multiple Failures (4 failures)
 	org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
