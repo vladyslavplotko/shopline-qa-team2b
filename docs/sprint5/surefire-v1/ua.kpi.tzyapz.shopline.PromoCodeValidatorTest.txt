@@ -1,7 +1,7 @@
 -------------------------------------------------------------------------------
 Test set: ua.kpi.tzyapz.shopline.PromoCodeValidatorTest
 -------------------------------------------------------------------------------
-Tests run: 19, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.057 s <<< FAILURE! -- in ua.kpi.tzyapz.shopline.PromoCodeValidatorTest
+Tests run: 19, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.058 s <<< FAILURE! -- in ua.kpi.tzyapz.shopline.PromoCodeValidatorTest
 ua.kpi.tzyapz.shopline.PromoCodeValidatorTest.validate_usedOneTimeCodeIsRejected -- Time elapsed: 0.004 s <<< FAILURE!
 org.opentest4j.MultipleFailuresError: 
 Multiple Failures (2 failures)

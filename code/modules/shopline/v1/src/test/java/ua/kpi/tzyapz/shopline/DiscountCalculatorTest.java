@@ -126,7 +126,13 @@ class DiscountCalculatorTest {
                 () -> assertEquals(expectedFee, calc.shippingFee(new BigDecimal("1999.99")))
         );
     }
-
+    @Test
+    @DisplayName("BUG-018: BL-60: на межі 1500.00 грн очікується безкоштовна доставка за контрактом v1/Javadoc")
+    void shippingFee_at1500BoundaryReturnsZero() {
+        BigDecimal expectedFee = new BigDecimal("0.00");
+        BigDecimal actualFee = calc.shippingFee(new BigDecimal("1500.00"));
+        assertEquals(expectedFee, actualFee);
+    }
     @Test
     @DisplayName("BL-60: від'ємна сума або null у shippingFee кидає IllegalArgumentException")
     void shippingFee_negativeSubtotalThrows() {
